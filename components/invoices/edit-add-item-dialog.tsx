@@ -16,6 +16,7 @@ import { Badge } from "../ui/badge"
 import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
 import { editAddItemSchema } from "./edit-add-item-schema"
+import CustomCombobox from "../combobox"
 
 export function EditAddItemDialog({ item, onSubmitAction, isSubmitting }: { item: EditAddItemModel | null, onSubmitAction: (item: EditAddItemModel) => Promise<void>, isSubmitting: boolean }) {
   const [open, setOpen] = useState(false)
@@ -169,7 +170,7 @@ function DiscountsCard({ form, fieldArray, isNew, onRemove }:
 }
 
 function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemModel | null, onSuccess: (item: EditAddItemModel) => void, isSubmitting: boolean }) {
-  const [itemSearch, setItemSearch] = useState("")
+  const [itemSearch, setItemSearch] = useState(item?.item_name ?? "")
   const form = useForm<EditAddItemModel>({
     resolver: zodResolver(editAddItemSchema),
     defaultValues: {
@@ -213,52 +214,47 @@ function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemM
           <Controller
             control={form.control}
             name="item_id"
-            render={({ field, fieldState }) => {
-              const current =
-                itemsResponse.items.find((i) => i.id === field.value) ?? null
-              return (
-                <Combobox
-                  items={itemsResponse.items}
-                  value={current}
-                  isItemEqualToValue={(a, b) => a.id === b.id}
-                  itemToStringLabel={(i) => i.name}
-                  filter={null}
-                  onValueChange={(v) => {
-                    field.onChange(v ?? null)
-                    if (v) {
-                      form.setValue("item_id", v.id, { shouldDirty: true, shouldValidate: true })
-                      form.setValue("item_name", v.name, { shouldDirty: true, shouldValidate: true })
-                      form.setValue("price_snapshot", v.sell_price, { shouldDirty: true, shouldValidate: true })
-                    }
-                  }}
-                  onInputValueChange={(text, details) => {
-                    if (details.reason === "input-change") setItemSearch(text)
-                  }}
-                >
-                  <ComboboxInput
-                    placeholder="Select Item"
-                    className="w-full h-12"
-                    aria-invalid={fieldState.invalid}
-                    onBlur={field.onBlur}
-                  />
-                  <ComboboxContent>
-                    <ComboboxEmpty>
-                      {isItemsSearching ? <Spinner /> : <span> No items found. </span>}
-                    </ComboboxEmpty>
-                    <ComboboxList>
-                      {(i) => (
-                        <ComboboxItem className="min-h-12 flex flex-col gap-1 border items-start p-5" key={i.id} value={i}>
-                          <Badge variant="outline">
-                            {i.id}
-                          </Badge>
-                          {i.name}
-                        </ComboboxItem>
-                      )}
-                    </ComboboxList>
-                  </ComboboxContent>
-                </Combobox>
-              )
-            }}
+            render={({ field, fieldState }) => (
+              <CustomCombobox
+                initialSelected={
+                  item ? {
+                    id: item.item_id,
+                    name: item.item_name,
+                    type: "-",
+                    brand: "-",
+                    unit: "-",
+                    base_price: 0,
+                    sell_price: 0,
+                    created_at: 0,
+                    updated_at: null
+                  } : null
+                }
+                items={itemsResponse.items}
+                value={field.value}
+                onValueChange={(v) => {
+                  field.onChange(v ?? null)
+                  if (v) {
+                    form.setValue("item_id", v.id, { shouldDirty: true, shouldValidate: true })
+                    form.setValue("item_name", v.name, { shouldDirty: true, shouldValidate: true })
+                    form.setValue("price_snapshot", v.sell_price, { shouldDirty: true, shouldValidate: true })
+                  }
+                }}
+                onBlur={field.onBlur}
+                invalid={fieldState.invalid}
+                onSearch={setItemSearch}
+                isLoading={isItemsSearching}
+                getId={(i) => i.id}
+                getLabel={(i) => i.name}
+                renderItem={(i) => (
+                  <div className="flex flex-col gap-1 items-start p-5">
+                    <Badge variant="outline">{i.id}</Badge>
+                    {i.name}
+                  </div>
+                )}
+                placeholder="Select Item"
+              />
+
+            )}
           />
         </div>
         <div className="space-y-2">

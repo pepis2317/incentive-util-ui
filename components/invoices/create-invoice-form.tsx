@@ -24,7 +24,8 @@ import { Spinner } from "../ui/spinner"
 import { Badge } from "../ui/badge"
 import { EditAddItemDialog } from "./edit-add-item-dialog"
 import { DiscountRecordsCell } from "./discount-records-cell"
-import { Card, CardTitle } from "../ui/card"
+import { Card } from "../ui/card"
+import CustomCombobox from "../combobox"
 
 export function useDebounce<T>(value: T, delay = 300) {
   const [debounced, setDebounced] = useState(value)
@@ -189,54 +190,37 @@ export function CreateInvoiceForm({ type }: { type: string }) {
         )}
         <div className="space-y-2 max-w-md">
           <Label>Customer</Label>
+
           <Controller
             control={form.control}
             name="customer_id"
-            render={({ field, fieldState }) => {
-              const current =
-                customersResponse.customers.find((i) => i.id === field.value) ?? null
-              return (
-                <Combobox
-                  items={customersResponse.customers}
-                  value={current}
-                  isItemEqualToValue={(a, b) => a.id === b.id}
-                  itemToStringLabel={(i) => i.name}
-                  filter={null}
-                  onValueChange={(v) => {
-                    field.onChange(v ?? null)
-                    if (v) {
-                      form.setValue("customer_id", v.id, { shouldDirty: true, shouldValidate: true })
-                      form.setValue("customer_name", v.name, { shouldDirty: true, shouldValidate: true })
-                    }
-                  }}
-                  onInputValueChange={(text, details) => {
-                    if (details.reason === "input-change") setCustomerSearch(text)
-                  }}
-                >
-                  <ComboboxInput
-                    placeholder="Select Item"
-                    className="w-full h-12"
-                    aria-invalid={fieldState.invalid}
-                    onBlur={field.onBlur}
-                  />
-                  <ComboboxContent>
-                    <ComboboxEmpty>
-                      {isCustomersSearching ? <Spinner /> : <span> No customers found. </span>}
-                    </ComboboxEmpty>
-                    <ComboboxList>
-                      {(i) => (
-                        <ComboboxItem className="min-h-12 flex flex-col gap-1 border items-start p-5" key={i.id} value={i}>
-                          <Badge variant="outline">
-                            {i.id}
-                          </Badge>
-                          {i.name}
-                        </ComboboxItem>
-                      )}
-                    </ComboboxList>
-                  </ComboboxContent>
-                </Combobox>
-              )
-            }}
+            render={({ field, fieldState }) => (
+              <CustomCombobox
+                initialSelected={null}
+                items={customersResponse.customers}
+                value={field.value}
+                onValueChange={(v) => {
+                  field.onChange(v ?? null)
+                  if (v) {
+                    form.setValue("customer_id", v.id, { shouldDirty: true, shouldValidate: true })
+                    form.setValue("customer_name", v.name, { shouldDirty: true, shouldValidate: true })
+                  }
+                }}
+                onBlur={field.onBlur}
+                invalid={fieldState.invalid}
+                onSearch={setCustomerSearch}
+                isLoading={isCustomersSearching}
+                getId={(c) => c.id}
+                getLabel={(c) => c.name}
+                renderItem={(c) => (
+                  <div className="flex flex-col gap-1 items-start p-5">
+                    <Badge variant="outline">{c.id}</Badge>
+                    {c.name}
+                  </div>
+                )}
+                placeholder="Select Customer"
+              />
+            )}
           />
         </div>
 

@@ -2,7 +2,6 @@ import { AppBreadcrumb } from "@/components/app-breadcrumb";
 import { Suspense } from "react";
 import { DataTable } from "@/components/data-table";
 import { Toaster } from "@/components/ui/toast";
-import { invoiceColumns } from "@/components/invoices/invoice-columns";
 import { TableSearch } from "@/components/table-search";
 import { InvoiceDateFilter } from "@/components/invoices/filter-invoices-popover";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,6 +10,7 @@ import { GetInvoicesParams } from "../api/types";
 import { Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { sellInInvoiceColumns } from "@/components/invoices/sell-in-invoice-columns";
 
 async function SellInContent({ searchParams }: { searchParams: Promise<GetInvoicesParams> }) {
   const params = await searchParams
@@ -26,7 +26,7 @@ async function SellInContent({ searchParams }: { searchParams: Promise<GetInvoic
           </Button>
         </div>
         <TableSearch query="transaction_id_query" />
-        <DataTable columns={invoiceColumns} data={data.invoices} rowCount={data.total} />
+        <DataTable columns={sellInInvoiceColumns} data={data.invoices} rowCount={data.total} />
       </div>
       <Toaster />
     </div>
