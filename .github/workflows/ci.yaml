@@ -51,6 +51,7 @@ jobs:
           severity: CRITICAL
           exit-code: '1'
           ignore-unfixed: true
+          trivyignores: .trivyignore.yaml
 
       - uses: docker/build-push-action@v6
         if: github.event_name == 'push'

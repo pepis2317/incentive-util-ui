@@ -1,0 +1,5 @@
+vulnerabilities:
+  - id: CVE-2026-137199
+    paths:
+      - "**/next/dist/compiled/cross-spawn/package.json"
+    statement: "Vendored in Next.js; Windows-only issue, container runs Linux. Remove once Next bundles >=7.1.0."
