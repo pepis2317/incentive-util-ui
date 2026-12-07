@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incentive-util-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: incentive-util-ui
+  template:
+    metadata:
+      labels:
+        app: incentive-util-ui
+    spec:
+      containers:
+        - name: incentive-util-ui
+          image: ghcr.io/pepis2317/incentive-util-ui:latest
+          ports:
+            - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: incentive-util-ui
+spec:
+  selector:
+    app: incentive-util-ui
+  ports:
+    - port: 80 
+      targetPort: 3000
