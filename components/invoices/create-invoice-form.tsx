@@ -2,14 +2,6 @@
 import { Button } from "@/components/ui/button"
 import { Label } from "../ui/label"
 import { Input } from "../ui/input"
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from "@/components/ui/combobox"
 import { DataTable } from "../data-table"
 import { createInvoiceColumns } from "./create-invoice-columns"
 import { Controller, FormProvider, useFieldArray, useForm } from "react-hook-form"
@@ -85,6 +77,7 @@ export function CreateInvoiceForm({ type }: { type: string }) {
       createInvoiceColumns({
         onRemove: remove,
         onEdit: (index, item) => update(index, item),
+        type: type
       }),
     [remove, update]
   )

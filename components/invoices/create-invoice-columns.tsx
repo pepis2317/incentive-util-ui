@@ -14,7 +14,7 @@ export type InvoiceRow = FieldArrayWithId<InvoiceFormValues, "items", "id">
 
 const columnHelper = createColumnHelper<DataTableFeatures, InvoiceRow>()
 
-export function createInvoiceColumns({ onRemove, onEdit }: { onRemove: (index: number) => void, onEdit: (index: number, item: InvoiceAddItem) => void }) {
+export function createInvoiceColumns({ onRemove, onEdit, type }: { onRemove: (index: number) => void, onEdit: (index: number, item: InvoiceAddItem) => void, type: string }) {
   return columnHelper.columns([
     columnHelper.accessor("item_name", {
       header: ({ column }) => (
@@ -57,7 +57,7 @@ export function createInvoiceColumns({ onRemove, onEdit }: { onRemove: (index: n
         }
         return (
           <div className="flex gap-3">
-            <EditAddItemDialog item={mapped} onSubmitAction={(item) => handleOnEdit(row.index, item)} isSubmitting={false} />
+            <EditAddItemDialog item={mapped} onSubmitAction={(item) => handleOnEdit(row.index, item)} isSubmitting={false} type={type} />
             <Button
               type="button"
               variant="destructive"
