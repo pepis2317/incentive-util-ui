@@ -70,7 +70,7 @@ jobs:
       - name: Bump image tag
         run: |
           cd kubernetes
-          kustomize edit set image ghcr.io/pepis2317/incentive-util-ui=ghcr.io/pepis2317/incentive-util:${{ github.sha }}
+          kustomize edit set image ghcr.io/pepis2317/incentive-util-ui=ghcr.io/pepis2317/incentive-util-ui:${{ github.sha }}
 
       - name: Commit and push
         run: |
