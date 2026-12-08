@@ -4,8 +4,9 @@ import { EditAddItemDialog } from "./edit-add-item-dialog";
 import { toast } from "../ui/toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { InvoiceModeProvider } from "./invoice-mode-context";
 
-export function AddTransactionWrapper({ invoiceId, type }: { invoiceId: number, type: string }) {
+export function AddTransactionWrapper({ invoiceId }: { invoiceId: number }) {
   const [submitting, setSubmitting] = useState(false)
   const router = useRouter()
   const handleSubmit = async (item: EditAddItemModel) => {
@@ -46,6 +47,8 @@ export function AddTransactionWrapper({ invoiceId, type }: { invoiceId: number, 
     setSubmitting(false)
   }
   return (
-    <EditAddItemDialog item={null} type={type} onSubmitAction={handleSubmit} isSubmitting={submitting} />
+    <InvoiceModeProvider mode={"sell_out"}>
+      <EditAddItemDialog item={null} onSubmitAction={handleSubmit} isSubmitting={submitting} />
+    </InvoiceModeProvider>
   )
 }

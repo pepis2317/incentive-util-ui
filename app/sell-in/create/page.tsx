@@ -1,5 +1,7 @@
+"use client"
 import { AppBreadcrumb } from "@/components/app-breadcrumb";
 import { CreateInvoiceForm } from "@/components/invoices/create-invoice-form";
+import { InvoiceModeProvider } from "@/components/invoices/invoice-mode-context";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Toaster } from "@/components/ui/toast";
 import { Suspense } from "react";
@@ -14,13 +16,15 @@ function CreateInvoiceSkeleton() {
     </div>
   )
 }
-export default async function CreateSellInInvoice() {
+export default function CreateSellInInvoice() {
   return (
     <div>
       <Suspense fallback={<CreateInvoiceSkeleton />}>
         <div>
           <AppBreadcrumb />
-          <CreateInvoiceForm type={"sell_in"} />
+          <InvoiceModeProvider mode="sell_in">
+            <CreateInvoiceForm />
+          </InvoiceModeProvider>
         </div>
       </Suspense>
       <Toaster />

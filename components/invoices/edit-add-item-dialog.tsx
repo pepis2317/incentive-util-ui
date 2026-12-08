@@ -11,14 +11,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Input } from "../ui/input"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "../ui/combobox"
 import { Badge } from "../ui/badge"
 import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
 import { editAddItemSchema } from "./edit-add-item-schema"
 import CustomCombobox from "../combobox"
+import { useInvoiceMode } from "./invoice-mode-context"
 
-export function EditAddItemDialog({ item, type, onSubmitAction, isSubmitting }: { item: EditAddItemModel | null, type: string, onSubmitAction: (item: EditAddItemModel) => Promise<void>, isSubmitting: boolean }) {
+export function EditAddItemDialog({ item, onSubmitAction, isSubmitting }: { item: EditAddItemModel | null, onSubmitAction: (item: EditAddItemModel) => Promise<void>, isSubmitting: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -39,7 +39,6 @@ export function EditAddItemDialog({ item, type, onSubmitAction, isSubmitting }: 
           <div className="p-1 pe-4">
             <EditAddItemForm
               item={item}
-              type={type}
               isSubmitting={isSubmitting}
               onSuccess={async (item) => {
                 await onSubmitAction(item)
@@ -169,8 +168,9 @@ function DiscountsCard({ form, fieldArray, isNew, onRemove }:
   )
 }
 
-function EditAddItemForm({ item, type, onSuccess, isSubmitting }: { item: EditAddItemModel | null, type: string, onSuccess: (item: EditAddItemModel) => void, isSubmitting: boolean }) {
+function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemModel | null, onSuccess: (item: EditAddItemModel) => void, isSubmitting: boolean }) {
   const [itemSearch, setItemSearch] = useState(item?.item_name ?? "")
+  const type = useInvoiceMode()
   const form = useForm<EditAddItemModel>({
     resolver: zodResolver(editAddItemSchema),
     defaultValues: {

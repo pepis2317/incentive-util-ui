@@ -5,6 +5,7 @@ import { DataTableColumnHeader } from "../data-table-column-header"
 import { TransactionRecord } from "@/app/api/types"
 import { DeleteTransactionDialog } from "./delete-transaction-dialog"
 import { EditTransactionWrapper } from "./edit-transaction-wrapper"
+import { InvoiceModeProvider } from "./invoice-mode-context"
 
 const columnHelper = createColumnHelper<DataTableFeatures, TransactionRecord>()
 
@@ -34,8 +35,10 @@ export const RecordColumns = columnHelper.columns([
       }
       return (
         <div className="space-x-3">
-          <EditTransactionWrapper type={"sell_out"} item={item} transaction={row.original} />
-          <DeleteTransactionDialog id={row.original.id} />
+          <InvoiceModeProvider mode="sell_out">
+            <EditTransactionWrapper item={item} transaction={row.original} />
+            <DeleteTransactionDialog id={row.original.id} />
+          </InvoiceModeProvider>
         </div>
       )
     }

@@ -57,7 +57,7 @@ export function createInvoiceColumns({ onRemove, onEdit, type }: { onRemove: (in
         }
         return (
           <div className="flex gap-3">
-            <EditAddItemDialog item={mapped} onSubmitAction={(item) => handleOnEdit(row.index, item)} isSubmitting={false} type={type} />
+            <EditAddItemDialog item={mapped} onSubmitAction={(item) => handleOnEdit(row.index, item)} isSubmitting={false} />
             <Button
               type="button"
               variant="destructive"

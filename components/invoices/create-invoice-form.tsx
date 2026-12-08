@@ -18,6 +18,7 @@ import { EditAddItemDialog } from "./edit-add-item-dialog"
 import { DiscountRecordsCell } from "./discount-records-cell"
 import { Card } from "../ui/card"
 import CustomCombobox from "../combobox"
+import { useInvoiceMode } from "./invoice-mode-context"
 
 export function useDebounce<T>(value: T, delay = 300) {
   const [debounced, setDebounced] = useState(value)
@@ -45,9 +46,10 @@ const currencyFormatter = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 0
 })
 
-export function CreateInvoiceForm({ type }: { type: string }) {
+export function CreateInvoiceForm() {
   const [isSubmitting, setSubmitting] = useState(false)
   const [customerSearch, setCustomerSearch] = useState("")
+  const type = useInvoiceMode()
   const form = useForm<InvoiceAddForm>({
     resolver: zodResolver(invoiceAddSchema),
     defaultValues: {
@@ -219,7 +221,7 @@ export function CreateInvoiceForm({ type }: { type: string }) {
 
         <div className="space-y-4">
           <DataTable columns={columns} data={fields} enablePagination={false} getRowId={(row) => row.id} />
-          <EditAddItemDialog item={null} type={type} onSubmitAction={(item) => handleAddItem(item)} isSubmitting={false} />
+          <EditAddItemDialog item={null} onSubmitAction={(item) => handleAddItem(item)} isSubmitting={false} />
         </div>
 
         {form.getValues().items.length > 0 && (
