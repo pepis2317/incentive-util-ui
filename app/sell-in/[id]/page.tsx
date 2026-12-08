@@ -81,7 +81,7 @@ async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: 
       </div>
       <div className="space-y-4">
         <DataTable columns={SellInRecordColumns} data={data.invoice.transaction_records} enablePagination={false} />
-        <AddTransactionWrapper type={"sell_in"} invoiceId={idNumber} />
+        <AddTransactionWrapper invoiceId={idNumber} />
         {data.invoice.transaction_records.length > 0 && (
           <div className="flex flex-col items-end w-full space-y-4">
             <span className="flex items-start w-full border-t-2 pt-4">Summary</span>
