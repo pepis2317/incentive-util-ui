@@ -3,7 +3,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Button } from "../ui/button";
 import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { toast } from "../ui/toast";
+import { toast, Toaster } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
 
 export function DeleteInvoiceDialog({ id }: { id: number }) {
@@ -29,7 +29,6 @@ export function DeleteInvoiceDialog({ id }: { id: number }) {
       setSubmitting(false);
       setOpen(false);
     } catch (e) {
-      console.error(e);
       toast.add({
         title: "Error",
         description: e instanceof Error ? e.message : "Something went wrong. Please try again.",
@@ -77,6 +76,7 @@ export function DeleteInvoiceDialog({ id }: { id: number }) {
             {isSubmitting ? "Deleting..." : "Delete"}
           </Button>
         </DialogFooter>
+        <Toaster />
       </DialogContent>
     </Dialog>
   )

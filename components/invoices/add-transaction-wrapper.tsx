@@ -5,7 +5,7 @@ import { toast } from "../ui/toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export function AddTransactionWrapper({ invoiceId }: { invoiceId: number }) {
+export function AddTransactionWrapper({ invoiceId, type }: { invoiceId: number, type: string }) {
   const [submitting, setSubmitting] = useState(false)
   const router = useRouter()
   const handleSubmit = async (item: EditAddItemModel) => {
@@ -46,6 +46,6 @@ export function AddTransactionWrapper({ invoiceId }: { invoiceId: number }) {
     setSubmitting(false)
   }
   return (
-    <EditAddItemDialog item={null} onSubmitAction={handleSubmit} isSubmitting={submitting} />
+    <EditAddItemDialog item={null} type={type} onSubmitAction={handleSubmit} isSubmitting={submitting} />
   )
 }

@@ -34,7 +34,7 @@ export const RecordColumns = columnHelper.columns([
       }
       return (
         <div className="space-x-3">
-          <EditTransactionWrapper item={item} transaction={row.original} />
+          <EditTransactionWrapper type={"sell_out"} item={item} transaction={row.original} />
           <DeleteTransactionDialog id={row.original.id} />
         </div>
       )

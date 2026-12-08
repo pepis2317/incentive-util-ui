@@ -5,7 +5,7 @@ import { DataTable } from "@/components/data-table"
 import { AddTransactionWrapper } from "@/components/invoices/add-transaction-wrapper"
 import { DiscountRecordsCell } from "@/components/invoices/discount-records-cell"
 import { EditInvoiceDialog } from "@/components/invoices/edit-invoice-dialog"
-import { RecordColumns } from "@/components/invoices/edit-transaction-record-columns"
+import { SellInRecordColumns } from "@/components/invoices/edit-transaction-record-sell-in-columns"
 import { InvoiceChangesButton } from "@/components/invoices/invoice-changes-button"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -80,8 +80,8 @@ async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: 
         </Card>
       </div>
       <div className="space-y-4">
-        <DataTable columns={RecordColumns} data={data.invoice.transaction_records} enablePagination={false} />
-        <AddTransactionWrapper invoiceId={idNumber} />
+        <DataTable columns={SellInRecordColumns} data={data.invoice.transaction_records} enablePagination={false} />
+        <AddTransactionWrapper type={"sell_in"} invoiceId={idNumber} />
         {data.invoice.transaction_records.length > 0 && (
           <div className="flex flex-col items-end w-full space-y-4">
             <span className="flex items-start w-full border-t-2 pt-4">Summary</span>

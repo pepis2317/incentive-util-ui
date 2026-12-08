@@ -7,7 +7,7 @@ import { InvoiceDateFilter } from "@/components/invoices/filter-invoices-popover
 import { Skeleton } from "@/components/ui/skeleton";
 import { getInvoices } from "../api/endpoints";
 import { GetInvoicesParams } from "../api/types";
-import { Pencil } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { sellInInvoiceColumns } from "@/components/invoices/sell-in-invoice-columns";
@@ -21,8 +21,8 @@ async function SellInContent({ searchParams }: { searchParams: Promise<GetInvoic
         <div className="flex gap-2 w-fit">
           <InvoiceDateFilter />
           <Button className="min-w-12 h-12" type="submit" render={<Link href={`/sell-in/create`} />} nativeButton={false}>
-            <Pencil />
-            Add sell in invoice
+            <Plus />
+            Add sell in
           </Button>
         </div>
         <TableSearch query="transaction_id_query" />

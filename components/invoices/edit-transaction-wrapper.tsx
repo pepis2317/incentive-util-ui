@@ -5,7 +5,7 @@ import { toast } from "../ui/toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export function EditTransactionWrapper({ item, transaction }: { item: EditAddItemModel, transaction: TransactionRecord }) {
+export function EditTransactionWrapper({ item, type, transaction }: { item: EditAddItemModel, type: string, transaction: TransactionRecord }) {
   const [submitting, setSubmitting] = useState(false)
   const router = useRouter()
   const handleSubmit = async (item: EditAddItemModel) => {
@@ -35,14 +35,13 @@ export function EditTransactionWrapper({ item, transaction }: { item: EditAddIte
 
       if (!res.ok) {
         const err = await res.json().catch(() => null);
-        throw new Error(err?.error ?? "Failed to update transaction");
+        throw new Error(err?.error ?? "Failed to add customer");
       }
       toast.add({
         title: "Updated transaction data"
       })
       router.refresh()
     } catch (e) {
-      console.error(e);
       toast.add({
         title: "Error",
         description: e instanceof Error ? e.message : "Something went wrong. Please try again.",
@@ -52,6 +51,6 @@ export function EditTransactionWrapper({ item, transaction }: { item: EditAddIte
     setSubmitting(false)
   }
   return (
-    <EditAddItemDialog item={item} onSubmitAction={handleSubmit} isSubmitting={submitting} />
+    <EditAddItemDialog item={item} type={type} onSubmitAction={handleSubmit} isSubmitting={submitting} />
   )
 }

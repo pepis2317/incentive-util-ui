@@ -38,6 +38,8 @@ export const addCustomer = (body: AddCustomerRequest) =>
 
 export const getItems = (params: GetItemParams) =>
   api.get<GetItemsResponse>("/items", { params })
+export const getItemsInventory = (params: GetItemParams) =>
+  api.get<GetItemsResponse>("/items/inventory", { params })
 export const getItemName = (params: GetItemNameParams) =>
   api.get<GetItemNameResponse>("/items/get-name", { params })
 export const addItem = (body: AddItemRequest) =>

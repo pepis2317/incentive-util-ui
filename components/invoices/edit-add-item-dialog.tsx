@@ -18,7 +18,7 @@ import { Spinner } from "../ui/spinner"
 import { editAddItemSchema } from "./edit-add-item-schema"
 import CustomCombobox from "../combobox"
 
-export function EditAddItemDialog({ item, onSubmitAction, isSubmitting }: { item: EditAddItemModel | null, onSubmitAction: (item: EditAddItemModel) => Promise<void>, isSubmitting: boolean }) {
+export function EditAddItemDialog({ item, type, onSubmitAction, isSubmitting }: { item: EditAddItemModel | null, type: string, onSubmitAction: (item: EditAddItemModel) => Promise<void>, isSubmitting: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -39,6 +39,7 @@ export function EditAddItemDialog({ item, onSubmitAction, isSubmitting }: { item
           <div className="p-1 pe-4">
             <EditAddItemForm
               item={item}
+              type={type}
               isSubmitting={isSubmitting}
               onSuccess={async (item) => {
                 await onSubmitAction(item)
@@ -77,7 +78,6 @@ function DiscountsCard({ form, fieldArray, isNew, onRemove }:
   return (
     <div className="space-y-2">
       {fieldArray.fields.map((field, index) => {
-
         const which = isNew ? 'discounts_to_add' : 'discounts'
         return (
           <Card key={field.id} size="sm">
@@ -169,7 +169,7 @@ function DiscountsCard({ form, fieldArray, isNew, onRemove }:
   )
 }
 
-function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemModel | null, onSuccess: (item: EditAddItemModel) => void, isSubmitting: boolean }) {
+function EditAddItemForm({ item, type, onSuccess, isSubmitting }: { item: EditAddItemModel | null, type: string, onSuccess: (item: EditAddItemModel) => void, isSubmitting: boolean }) {
   const [itemSearch, setItemSearch] = useState(item?.item_name ?? "")
   const form = useForm<EditAddItemModel>({
     resolver: zodResolver(editAddItemSchema),
@@ -186,7 +186,7 @@ function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemM
   const debouncedSearch = useDebounce(itemSearch, 300)
   const { data: itemsResponse = { items: [] }, isFetching: itemsFetching } = useQuery<GetItemsResponse>({
     queryKey: ["items", debouncedSearch],
-    queryFn: () => fetch(`/api/items?item_query=${encodeURIComponent(debouncedSearch)}`).then((r) => r.json()),
+    queryFn: () => fetch(`/api/items${type == "sell_in" ? "" : "/inventory"}?item_query=${encodeURIComponent(debouncedSearch)}`).then((r) => r.json()),
     placeholderData: keepPreviousData
   })
   const isItemsSearching = itemsFetching || itemSearch != debouncedSearch

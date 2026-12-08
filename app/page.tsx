@@ -9,6 +9,9 @@ import { invoiceColumns } from "@/components/invoices/invoice-columns";
 import { TableSearch } from "@/components/table-search";
 import { InvoiceDateFilter } from "@/components/invoices/filter-invoices-popover";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
+import Link from "next/link";
 
 async function HomeContent({ searchParams }: { searchParams: Promise<GetInvoicesParams> }) {
   const summaryData = await getHome()
@@ -36,7 +39,13 @@ async function HomeContent({ searchParams }: { searchParams: Promise<GetInvoices
         ))}
       </div>
       <div className="space-y-2">
-        <InvoiceDateFilter />
+        <div className="flex gap-2 w-fit">
+          <InvoiceDateFilter />
+          <Button className="min-w-12 h-12" type="submit" render={<Link href={`/create`} />} nativeButton={false}>
+            <Plus />
+            Add invoice
+          </Button>
+        </div>
         <TableSearch query="transaction_id_query" />
         <DataTable columns={invoiceColumns} data={data.invoices} rowCount={data.total} />
       </div>
@@ -48,9 +57,9 @@ function HomeSkeleton() {
   return (
     <div className="space-y-4">
       <Skeleton className="w-xs h-10" />
-      <Skeleton className="w-full h-52" />
+      <Skeleton className="w-md h-52" />
       <Skeleton className="w-lg h-16" />
-      <Skeleton className="w-full h-52" />
+      <Skeleton className="w-md h-52" />
     </div>
   )
 }

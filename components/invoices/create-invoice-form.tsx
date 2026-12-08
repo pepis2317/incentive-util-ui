@@ -226,7 +226,7 @@ export function CreateInvoiceForm({ type }: { type: string }) {
 
         <div className="space-y-4">
           <DataTable columns={columns} data={fields} enablePagination={false} getRowId={(row) => row.id} />
-          <EditAddItemDialog item={null} onSubmitAction={(item) => handleAddItem(item)} isSubmitting={false} />
+          <EditAddItemDialog item={null} type={type} onSubmitAction={(item) => handleAddItem(item)} isSubmitting={false} />
         </div>
 
         {form.getValues().items.length > 0 && (

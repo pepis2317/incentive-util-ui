@@ -40,6 +40,7 @@ export type GetItemParams = {
 export type Item = {
   id: string
   name: string
+  quantity?: number
   type: string
   brand: string
   unit: string
