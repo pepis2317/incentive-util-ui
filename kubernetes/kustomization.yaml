@@ -5,4 +5,4 @@ resources:
 images:
 - name: ghcr.io/pepis2317/incentive-util-ui
   newName: ghcr.io/pepis2317/incentive-util-ui
-  newTag: 02bde665eeb29c4c0baeeaf8185b4003a9b9c580
+  newTag: d81871ffc601e96094ff110a8d04b688b0a55169
