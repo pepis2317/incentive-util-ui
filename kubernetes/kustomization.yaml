@@ -4,6 +4,5 @@ resources:
 - ui-deployment.yaml
 images:
 - name: ghcr.io/pepis2317/incentive-util-ui
-  newName: ghcr.io/pepis2317/incentive-util-ui
-  newTag: latest
-
+  newName: ghcr.io/pepis2317/incentive-util
+  newTag: 68b20f3542f704e05c784621f8a23807e201cc7e
