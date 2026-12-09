@@ -24,7 +24,8 @@ import {
   GetItemNameParams,
   GetItemNameResponse,
   GetCustomerNameParams,
-  GetCustomerNameResponse
+  GetCustomerNameResponse,
+  GetHomeParams
 } from "./types";
 
 export const getCustomers = (params: GetCustomerParams) =>
@@ -63,6 +64,5 @@ export const deleteInvoice = (id: number) =>
   api.delete<InvoiceResponse>("/invoices", { params: { id } })
 export const getTransactionRecords = (params: GetTransactionRecordParams) =>
   api.get<TransactionRecordsResponse>("/invoices/detail", { params })
-
-export const getHome = () =>
-  api.get<GetHomeResponse>("/reports")
+export const getHome = (params: GetHomeParams) =>
+  api.get<GetHomeResponse>("/reports", { params })

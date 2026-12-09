@@ -177,6 +177,9 @@ export type TransactionResponse = {
   success: string
 }
 
+export type GetHomeParams = {
+  date: string | null
+}
 export type GetHomeResponse = {
   total_sell_out_amount: number
   total_sell_in_amount: number

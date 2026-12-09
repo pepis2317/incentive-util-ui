@@ -1,7 +1,6 @@
 import { AppBreadcrumb } from "@/components/app-breadcrumb";
 import { Suspense } from "react";
 import { getHome, getInvoices } from "./api/endpoints";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GetInvoicesParams } from "./api/types";
 import { DataTable } from "@/components/data-table";
 import { Toaster } from "@/components/ui/toast";
@@ -12,33 +11,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
+import { Summary } from "@/components/summary";
 
 async function HomeContent({ searchParams }: { searchParams: Promise<GetInvoicesParams> }) {
-  const summaryData = await getHome()
-  const monthName = new Date().toLocaleString("default", { month: "long" });
-
   const params = await searchParams
+  const summaryData = await getHome({ date: null })
   const data = await getInvoices({ ...params, type: "sell_out" })
-  const large_stats = [
-    { label: `Total sell in amount in ${monthName}`, value: `Rp.${summaryData.total_sell_in_amount.toLocaleString()}` },
-    { label: `Total sell out amount in ${monthName}`, value: `Rp.${summaryData.total_sell_out_amount.toLocaleString()}` },
-    { label: `Profit`, value: `Rp.${(summaryData.total_sell_out_amount - summaryData.total_sell_in_amount).toLocaleString()}` },
-  ];
   return (
     <div>
-      <div className="grid gap-4 md:grid-cols-3 mb-5">
-        {large_stats.map((stat) => (
-          <Card key={stat.label}>
-            <CardHeader>
-              <CardDescription>{stat.label}</CardDescription>
-              <CardTitle className="text-2xl tabular-nums">
-                {stat.value}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-        ))}
-      </div>
-      <div className="space-y-2">
+      <Summary initialData={summaryData} />
+      <div className="space-y-2 pt-5">
         <div className="flex gap-2 w-fit">
           <InvoiceDateFilter />
           <Button className="min-w-12 h-12" type="submit" render={<Link href={`/create`} />} nativeButton={false}>
