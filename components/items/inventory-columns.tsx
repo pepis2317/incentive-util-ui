@@ -66,10 +66,6 @@ export const inventoryColumns = columnHelper.columns([
       const value = info.getValue()
       return value == null ? "-" : format(formatEpoch(value), "LLL d, y, HH:mm")
     },
-  }),
-  columnHelper.display({
-    header: "Action",
-    cell: ({ row }) => <EditItemDialog item={row.original} />,
-  }),
+  })
 ])
 
