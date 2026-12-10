@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "../ui/button"
-import { AlertTriangle, Clock } from "lucide-react"
+import { AlertTriangle } from "lucide-react"
 import { InvoiceSnapshot } from "@/app/api/types"
 import { DataTable } from "../data-table"
 import { invoiceChangesColumns } from "./invoice-changes-columns"
@@ -36,6 +36,9 @@ export function InvoiceChangesButton({ changes }: { changes: InvoiceSnapshot[] }
                   </Badge>
                   <Badge variant="outline" className="font-mono">
                     {change.customer_id}
+                  </Badge>
+                  <Badge variant="outline" className="font-mono">
+                    {change.status}
                   </Badge>
                 </div>
               </div>

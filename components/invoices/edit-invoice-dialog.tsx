@@ -10,12 +10,17 @@ import { editInvoiceSchema } from "./edit-invoice-schema";
 import { useRouter } from "next/navigation";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "../ui/combobox";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { toast, Toaster } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
 import { Badge } from "../ui/badge";
 import CustomCombobox from "../combobox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+
+const STATUS_TYPES = [
+  { value: "unpaid", label: "Unpaid" },
+  { value: "paid", label: "Paid" },
+]
 
 export function EditInvoiceDialog({ invoice }: { invoice: InvoiceResponse }) {
   const [open, setOpen] = useState(false)
@@ -59,6 +64,7 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
       id: invoice.id,
       transaction_id: invoice.transaction_id,
       customer_id: invoice.customer_id,
+      status: invoice.status
     }
   })
 
@@ -74,8 +80,10 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
     const payload = {
       id: data.id,
       transaction_id: data.transaction_id,
-      customer_id: data.customer_id
+      customer_id: data.customer_id,
+      status: data.status
     }
+    console.log(payload)
     setSubmitting(true)
     try {
       const res = await fetch("/api/invoices", {
@@ -151,45 +159,42 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
                 placeholder="Select Customer"
 
               />
-              // <Combobox
-              //   items={customersResponse.customers}
-              //   value={selectedCustomer}
-              //   isItemEqualToValue={(a, b) => a.id === b.id}
-              //   itemToStringLabel={(i) => i.name}
-              //   filter={null}
-              //   onValueChange={(v) => {
-              //     field.onChange(v ?? null)
-              //     setSelectedCustomer(v ?? null)
-              //     if (v) {
-              //       form.setValue("customer_id", v.id, { shouldDirty: true, shouldValidate: true })
-              //     }
-              //   }}
-              //   onInputValueChange={(text, details) => {
-              //     if (details.reason === "input-change") setCustomerSearch(text)
-              //   }}
-              // >
-              //   <ComboboxInput
-              //     placeholder="Select Item"
-              //     className="w-full h-12"
-              //     aria-invalid={fieldState.invalid}
-              //     onBlur={field.onBlur}
-              //   />
-              //   <ComboboxContent>
-              //     <ComboboxEmpty>
-              //       {isCustomersSearching ? <Spinner /> : <span> No customers found. </span>}
-              //     </ComboboxEmpty>
-              //     <ComboboxList>
-              //       {(i) => (
-              //         <ComboboxItem className="min-h-12 flex flex-col gap-1 border items-start p-5" key={i.id} value={i}>
-              //           <Badge variant="outline">
-              //             {i.id}
-              //           </Badge>
-              //           {i.name}
-              //         </ComboboxItem>
-              //       )}
-              //     </ComboboxList>
-              //   </ComboboxContent>
-              // </Combobox>
+            )}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label>Status</Label>
+          <Controller
+            control={form.control}
+            name={'status'}
+            render={({ field: f, fieldState }) => (
+              <>
+                <Select
+                  value={f.value}
+                  onValueChange={(v) => { if (v) f.onChange(v) }}
+                >
+                  <SelectTrigger
+                    className="w-full"
+                    aria-invalid={fieldState.invalid}
+                  >
+                    <SelectValue placeholder="Select a type">
+                      {STATUS_TYPES.find((t) => t.value === f.value)?.label}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {STATUS_TYPES.map((t) => (
+                      <SelectItem key={t.value} value={t.value}>
+                        {t.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {fieldState.error && (
+                  <p className="text-sm text-destructive">
+                    {fieldState.error.message}
+                  </p>
+                )}
+              </>
             )}
           />
         </div>

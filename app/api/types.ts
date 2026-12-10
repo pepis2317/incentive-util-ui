@@ -106,6 +106,7 @@ export type InvoiceResponse = {
   customer_id: string
   customer: Customer
   transaction_id: string
+  status: string
   updated_at: number | null
   created_at: number
   transaction_records: TransactionRecord[]
@@ -147,6 +148,7 @@ export type InvoiceSnapshot = {
   id: number,
   transaction_id: string
   invoice_id: number
+  status: string
   customer_id: string
   created_at: number
   updated_at: number | null

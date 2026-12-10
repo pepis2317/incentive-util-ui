@@ -76,6 +76,13 @@ async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: 
                 </span>
               </div>
             </div>
+
+            <div className="space-y-1">
+              <Label className="text-xs uppercase tracking-wide text-muted-foreground">
+                Status
+              </Label>
+              {data.invoice.status}
+            </div>
           </CardContent>
         </Card>
       </div>
