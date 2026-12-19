@@ -17,12 +17,10 @@ const currencyFormatter = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 0
 })
 
-const formatEpoch = (epoch: number) => new Date(epoch * 1000).toLocaleString()
-
 export const sellInInvoiceColumns = columnHelper.columns([
-  columnHelper.accessor("transaction_id", {
+  columnHelper.accessor("invoice_code", {
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Transaction Id" />
+      <DataTableColumnHeader column={column} title="Invoice Code" />
     )
   }),
   columnHelper.accessor("customer_name", {
@@ -49,7 +47,7 @@ export const sellInInvoiceColumns = columnHelper.columns([
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Created At" />
     ),
-    cell: (info) => format(formatEpoch(info.getValue()), "LLL d, y, HH:mm")
+    cell: (info) => format(info.getValue().toLocaleString(), "LLL d, y, HH:mm")
   }),
   columnHelper.accessor("updated_at", {
     header: ({ column }) => (
@@ -57,7 +55,7 @@ export const sellInInvoiceColumns = columnHelper.columns([
     ),
     cell: (info) => {
       const value = info.getValue()
-      return value == null ? "-" : format(formatEpoch(value), "LLL d, y, HH:mm")
+      return value == null ? "-" : format(value.toLocaleString(), "LLL d, y, HH:mm")
     },
   }),
   columnHelper.display({

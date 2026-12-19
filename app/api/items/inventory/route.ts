@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { GetItemParams } from "../../types"
-import { getItemsInventory } from "../../endpoints"
+import { getItemsStock } from "../../endpoints"
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
@@ -11,6 +11,6 @@ export async function GET(request: NextRequest) {
     page_size: searchParams.has("page_size") ? Number(searchParams.get("page_size")) : 10
   }
 
-  const items = await getItemsInventory(params)
+  const items = await getItemsStock(params)
   return NextResponse.json(items)
 }

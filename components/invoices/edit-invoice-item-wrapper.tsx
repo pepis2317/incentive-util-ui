@@ -1,41 +1,44 @@
 "use client"
-import { EditAddItemModel } from "@/app/api/types";
+import { EditAddItemModel, InvoiceItem } from "@/app/api/types";
 import { EditAddItemDialog } from "./edit-add-item-dialog";
 import { toast } from "../ui/toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { InvoiceModeProvider } from "./invoice-mode-context";
 
-export function AddTransactionWrapper({ invoiceId }: { invoiceId: number }) {
+export function EditInvoiceItemWrapper({ item, invoiceItem }: { item: EditAddItemModel, invoiceItem: InvoiceItem }) {
   const [submitting, setSubmitting] = useState(false)
   const router = useRouter()
   const handleSubmit = async (item: EditAddItemModel) => {
     const payload = {
-      invoice_id: invoiceId,
-      item_id: item.item_id,
+      invoice_item_id: invoiceItem.id,
       price_snapshot: item.price_snapshot,
+      item_id: item.item_id,
       quantity: item.quantity,
-      discounts: item.discounts_to_add.map((discount) => ({
+      discounts: item.discounts.map((discount) => ({
+        discount_id: discount.id,
         discount_type: discount.type,
-        discount_value: discount.value,
-        discount_step: discount.step
+        discount_value: discount.value
       })),
+      discounts_to_delete: item.discount_ids_to_delete,
+      discounts_to_add: item.discounts_to_add.map((discount) => ({
+        discount_type: discount.type,
+        discount_value: discount.value
+      }))
     }
     setSubmitting(true)
     try {
-      const res = await fetch("/api/transactions", {
-        method: "POST",
+      const res = await fetch("/api/invoice-items", {
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
         const err = await res.json().catch(() => null);
-        throw new Error(err?.error ?? "Failed to add transaction");
+        throw new Error(err?.error ?? "Failed to add customer");
       }
-
       toast.add({
-        title: "Added transaction data"
+        title: "Updated invoice item data"
       })
       router.refresh()
     } catch (e) {
@@ -44,11 +47,10 @@ export function AddTransactionWrapper({ invoiceId }: { invoiceId: number }) {
         description: e instanceof Error ? e.message : "Something went wrong. Please try again.",
       });
     }
+
     setSubmitting(false)
   }
   return (
-    <InvoiceModeProvider mode={"sell_out"}>
-      <EditAddItemDialog item={null} onSubmitAction={handleSubmit} isSubmitting={submitting} />
-    </InvoiceModeProvider>
+    <EditAddItemDialog item={item} onSubmitAction={handleSubmit} isSubmitting={submitting} />
   )
 }

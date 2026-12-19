@@ -1,5 +1,5 @@
 "use client"
-import { Customer, EditInvoiceRequest, GetCustomersResponse, InvoiceResponse } from "@/app/api/types";
+import { EditInvoiceRequest, GetCustomersResponse, InvoiceResponse } from "@/app/api/types";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog";
 import { useEffect, useState } from "react";
 import { Button } from "../ui/button";
@@ -15,12 +15,7 @@ import { toast, Toaster } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
 import { Badge } from "../ui/badge";
 import CustomCombobox from "../combobox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 
-const STATUS_TYPES = [
-  { value: "unpaid", label: "Unpaid" },
-  { value: "paid", label: "Paid" },
-]
 
 export function EditInvoiceDialog({ invoice }: { invoice: InvoiceResponse }) {
   const [open, setOpen] = useState(false)
@@ -62,9 +57,9 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
     resolver: zodResolver(editInvoiceSchema),
     defaultValues: {
       id: invoice.id,
-      transaction_id: invoice.transaction_id,
+      invoice_code: invoice.invoice_code,
       customer_id: invoice.customer_id,
-      status: invoice.status
+      paid: invoice.paid
     }
   })
 
@@ -79,11 +74,10 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
   const onValid = async (data: EditInvoiceRequest) => {
     const payload = {
       id: data.id,
-      transaction_id: data.transaction_id,
+      invoice_code: data.invoice_code,
       customer_id: data.customer_id,
-      status: data.status
+      paid: data.paid
     }
-    console.log(payload)
     setSubmitting(true)
     try {
       const res = await fetch("/api/invoices", {
@@ -119,9 +113,9 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
         <div className="space-y-2">
           <Label htmlFor="name">Id</Label>
           <Input
-            id="transaction_id"
-            aria-invalid={!!form.formState.errors.transaction_id}
-            {...form.register("transaction_id", {
+            id="invoice_code"
+            aria-invalid={!!form.formState.errors.invoice_code}
+            {...form.register("invoice_code", {
               onChange: (e) => {
                 e.target.value = e.target.value.toUpperCase()
               },
@@ -163,38 +157,27 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
           />
         </div>
         <div className="space-y-2">
-          <Label>Status</Label>
+          <Label>Paid</Label>
           <Controller
             control={form.control}
-            name={'status'}
-            render={({ field: f, fieldState }) => (
-              <>
-                <Select
-                  value={f.value}
-                  onValueChange={(v) => { if (v) f.onChange(v) }}
-                >
-                  <SelectTrigger
-                    className="w-full"
-                    aria-invalid={fieldState.invalid}
-                  >
-                    <SelectValue placeholder="Select a type">
-                      {STATUS_TYPES.find((t) => t.value === f.value)?.label}
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    {STATUS_TYPES.map((t) => (
-                      <SelectItem key={t.value} value={t.value}>
-                        {t.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {fieldState.error && (
-                  <p className="text-sm text-destructive">
-                    {fieldState.error.message}
-                  </p>
-                )}
-              </>
+            name={'paid'}
+            render={({ field, fieldState }) => (
+
+              <Input
+                id="price_snapshot"
+                type="number"
+                inputMode="numeric"
+                placeholder="0"
+                aria-invalid={fieldState.invalid}
+                name={field.name}
+                ref={field.ref}
+                onBlur={field.onBlur}
+                value={field.value === 0 ? "" : field.value}
+                onChange={(e) => {
+                  const raw = e.target.value
+                  field.onChange(raw === "" ? 0 : Number(raw))
+                }}
+              />
             )}
           />
         </div>

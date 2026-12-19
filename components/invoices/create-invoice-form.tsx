@@ -55,7 +55,7 @@ export function CreateInvoiceForm() {
     defaultValues: {
       customer_name: "",
       customer_id: "",
-      transaction_id: type == "sell_out" ? null : "",
+      invoice_code: type == "sell_out" ? null : "",
       type: type,
       items: [],
     },
@@ -147,7 +147,7 @@ export function CreateInvoiceForm() {
   const mapItemDiscounts = (item: InvoiceAddItem) => {
     return item.discounts.map((discount, index) => ({
       id: index,
-      transaction_record_id: -1,
+      invoice_item_id: -1,
       type: discount.discount_type,
       step: discount.discount_step,
       value: discount.discount_value,
@@ -171,11 +171,11 @@ export function CreateInvoiceForm() {
       <form onSubmit={form.handleSubmit(onValid)} className="space-y-4">
         {type != "sell_out" && (
           <div className="space-y-2 max-w-md">
-            <Label>Invoice Id</Label>
+            <Label>Invoice Code</Label>
             <Input
-              id="transaction_id"
-              aria-invalid={!!form.formState.errors.transaction_id}
-              {...form.register("transaction_id", {
+              id="invoice_code"
+              aria-invalid={!!form.formState.errors.invoice_code}
+              {...form.register("invoice_code", {
                 onChange: (e) => {
                   e.target.value = e.target.value.toUpperCase()
                 },

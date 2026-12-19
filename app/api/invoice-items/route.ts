@@ -1,12 +1,12 @@
-import { deleteTransactionSchema, editTransactionSchema } from "@/components/invoices/edit-transaction-schema";
-import { addTransaction, deleteTransaction, editTransaction } from "../endpoints";
+import { addInvoiceItem, deleteInvoiceItem, editInvoiceItem } from "../endpoints";
 import { NextResponse } from "next/server";
-import { addTransactionSchema } from "@/components/invoices/add-transaction-schema";
 import { ApiError } from "../client";
+import { deleteInvoiceItemSchema, editInvoiceItemSchema } from "@/components/invoices/edit-invoice-item-schema";
+import { addInvoiceItemSchema } from "@/components/invoices/add-invoice-item-schema";
 
 export async function PUT(request: Request) {
   const json = await request.json()
-  const parsed = editTransactionSchema.safeParse(json)
+  const parsed = editInvoiceItemSchema.safeParse(json)
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Invalid request", issues: parsed.error.issues },
@@ -15,7 +15,7 @@ export async function PUT(request: Request) {
   }
 
   try {
-    const response = await editTransaction(parsed.data);
+    const response = await editInvoiceItem(parsed.data);
     return NextResponse.json(response);
   } catch (e) {
     if (e instanceof ApiError) {
@@ -31,7 +31,7 @@ export async function PUT(request: Request) {
 
 export async function POST(request: Request) {
   const json = await request.json()
-  const parsed = addTransactionSchema.safeParse(json)
+  const parsed = addInvoiceItemSchema.safeParse(json)
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Invalid request", issues: parsed.error.issues },
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await addTransaction(parsed.data);
+    const response = await addInvoiceItem(parsed.data);
     return NextResponse.json(response);
   } catch (e) {
     if (e instanceof ApiError) {
@@ -50,13 +50,13 @@ export async function POST(request: Request) {
       );
     }
     console.error(e)
-    return NextResponse.json({ error: "Failed to update transaction" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to update invoice item" }, { status: 500 });
   }
 }
 
 export async function DELETE(request: Request) {
   const { searchParams } = new URL(request.url);
-  const parsed = deleteTransactionSchema.safeParse({
+  const parsed = deleteInvoiceItemSchema.safeParse({
     id: searchParams.get("id"),
   });
 
@@ -68,7 +68,7 @@ export async function DELETE(request: Request) {
   }
 
   try {
-    const response = await deleteTransaction(parsed.data.id);
+    const response = await deleteInvoiceItem(parsed.data.id);
     return NextResponse.json(response);
   } catch (e) {
     if (e instanceof ApiError) {
@@ -79,7 +79,7 @@ export async function DELETE(request: Request) {
     }
     console.error(e);
     return NextResponse.json(
-      { error: "Failed to delete transaction" },
+      { error: "Failed to delete invoice item" },
       { status: 500 }
     );
   }

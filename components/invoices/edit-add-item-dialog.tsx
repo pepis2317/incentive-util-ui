@@ -33,7 +33,7 @@ export function EditAddItemDialog({ item, onSubmitAction, isSubmitting }: { item
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{item != null ? 'Edit' : 'Add'} transaction</DialogTitle>
+          <DialogTitle>{item != null ? 'Edit' : 'Add'} invoice item</DialogTitle>
         </DialogHeader>
         <ScrollArea className={"max-h-[500px] w-full"}>
           <div className="p-1 pe-4">
@@ -225,7 +225,7 @@ function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemM
                     unit: "-",
                     base_price: 0,
                     sell_price: 0,
-                    created_at: 0,
+                    created_at: new Date(),
                     updated_at: null
                   } : null
                 }
@@ -236,7 +236,7 @@ function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemM
                   if (v) {
                     form.setValue("item_id", v.id, { shouldDirty: true, shouldValidate: true })
                     form.setValue("item_name", v.name, { shouldDirty: true, shouldValidate: true })
-                    form.setValue("price_snapshot", v.sell_price, { shouldDirty: true, shouldValidate: true })
+                    form.setValue("price_snapshot", Number(v.sell_price), { shouldDirty: true, shouldValidate: true })
                   }
                 }}
                 onBlur={field.onBlur}

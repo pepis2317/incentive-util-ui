@@ -17,7 +17,7 @@ export const invoiceAddItemSchema = z.object({
 export const invoiceAddSchema = z.object({
   customer_name: z.string(),
   customer_id: z.string().min(1, "Select a customer"),
-  transaction_id: z.string().min(1).nullable(),
+  invoice_code: z.string().min(1).nullable(),
   type: z.string().min(1, "Required"),
   items: z.array(invoiceAddItemSchema)
     .min(1, "Add at least one item")

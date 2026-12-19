@@ -6,24 +6,24 @@ import { useRouter } from "next/navigation";
 import { toast, Toaster } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
 
-export function DeleteTransactionDialog({ id }: { id: number }) {
+export function DeleteInvoiceItemDialog({ id }: { id: number }) {
   const [open, setOpen] = useState(false)
   const [isSubmitting, setSubmitting] = useState(false)
   const router = useRouter()
   const onSubmit = async () => {
     setSubmitting(true)
     try {
-      const res = await fetch(`/api/transactions?id=${id}`, {
+      const res = await fetch(`/api/invoice-item?id=${id}`, {
         method: "DELETE",
       });
 
       if (!res.ok) {
         const err = await res.json().catch(() => null);
-        throw new Error(err?.error ?? "Failed to delete transaction");
+        throw new Error(err?.error ?? "Failed to delete invoice item");
       }
 
       toast.add({
-        title: "Deleted transaction data",
+        title: "Deleted invoice item data",
       });
       router.refresh();
       setSubmitting(false);
@@ -45,7 +45,7 @@ export function DeleteTransactionDialog({ id }: { id: number }) {
             variant="destructive"
             size="icon-lg"
             className="min-w-12 h-12"
-            aria-label="Delete transaction"
+            aria-label="Delete invoice item"
           />
         }
       >
@@ -54,9 +54,9 @@ export function DeleteTransactionDialog({ id }: { id: number }) {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete transaction</DialogTitle>
+          <DialogTitle>Delete invoice item</DialogTitle>
           <DialogDescription>
-            Are you sure you want to delete this transaction? This action cannot
+            Are you sure you want to delete this invoice item? This action cannot
             be undone.
           </DialogDescription>
         </DialogHeader>

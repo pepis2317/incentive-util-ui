@@ -1,11 +1,11 @@
-import { getTransactionRecords } from "@/app/api/endpoints"
-import { DiscountRecord, GetTransactionRecordParams } from "@/app/api/types"
+import { getInvoiceItems } from "@/app/api/endpoints"
+import { DiscountRecord, GetInvoiceItemParams } from "@/app/api/types"
 import { AppBreadcrumb } from "@/components/app-breadcrumb"
 import { DataTable } from "@/components/data-table"
-import { AddTransactionWrapper } from "@/components/invoices/add-transaction-wrapper"
+import { AddInvoiceItemWrapper } from "@/components/invoices/add-invoice-item-wrapper"
 import { DiscountRecordsCell } from "@/components/invoices/discount-records-cell"
 import { EditInvoiceDialog } from "@/components/invoices/edit-invoice-dialog"
-import { SellInRecordColumns } from "@/components/invoices/edit-transaction-record-sell-in-columns"
+import { SellInRecordColumns } from "@/components/invoices/edit-invoice-item-sell-in-columns"
 import { InvoiceChangesButton } from "@/components/invoices/invoice-changes-button"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -32,15 +32,15 @@ const currencyFormatter = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 0
 })
 
-async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: string }>, searchParams: Promise<GetTransactionRecordParams> }) {
+async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: string }>, searchParams: Promise<GetInvoiceItemParams> }) {
   const { id } = await params
   const idNumber = Number(id)
   const query = await searchParams
-  const data = await getTransactionRecords({ ...query, id: idNumber })
+  const data = await getInvoiceItems({ ...query, id: idNumber })
   const calculateTotal = () => {
     let total = 0
-    data.invoice.transaction_records.forEach((record) => {
-      total += applyDiscount(record.price_snapshot, record.discount_records) * record.quantity
+    data.invoice.items.forEach((record) => {
+      total += applyDiscount(record.price_snapshot, record.discounts) * record.quantity
     })
     return total
   }
@@ -61,9 +61,9 @@ async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: 
           <CardContent className="space-y-4">
             <div className="space-y-1">
               <Label className="text-xs uppercase tracking-wide text-muted-foreground">
-                Transaction ID
+                Invoice Code
               </Label>
-              {data.invoice.transaction_id}
+              {data.invoice.invoice_code}
             </div>
 
             <div className="space-y-1">
@@ -79,17 +79,17 @@ async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: 
 
             <div className="space-y-1">
               <Label className="text-xs uppercase tracking-wide text-muted-foreground">
-                Status
+                Paid
               </Label>
-              {data.invoice.status}
+              {data.invoice.paid}
             </div>
           </CardContent>
         </Card>
       </div>
       <div className="space-y-4">
-        <DataTable columns={SellInRecordColumns} data={data.invoice.transaction_records} enablePagination={false} />
-        <AddTransactionWrapper invoiceId={idNumber} />
-        {data.invoice.transaction_records.length > 0 && (
+        <DataTable columns={SellInRecordColumns} data={data.invoice.items} enablePagination={false} />
+        <AddInvoiceItemWrapper invoiceId={idNumber} />
+        {data.invoice.items.length > 0 && (
           <div className="flex flex-col items-end w-full space-y-4">
             <span className="flex items-start w-full border-t-2 pt-4">Summary</span>
             <Card size="sm" className="p-4 flex items-end w-full">
@@ -105,7 +105,7 @@ async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: 
                 <div className="text-right">Qty</div>
                 <div className="text-right">Total</div>
               </div>
-              {data.invoice.transaction_records.map((record, recordIndex) => {
+              {data.invoice.items.map((record, recordIndex) => {
                 return (
                   <div key={recordIndex} className="w-full border-b py-2">
                     <div className="grid grid-cols-[2fr_1fr_1fr_1fr] items-center gap-2">
@@ -119,15 +119,15 @@ async function InvoiceContent({ params, searchParams }: { params: Promise<{ id: 
                       </div>
                     </div>
 
-                    {record.discount_records.length > 0 && (
+                    {record.discounts.length > 0 && (
                       <div className="grid grid-cols-[2fr_1fr_1fr_1fr] items-center gap-2 text-sm text-muted-foreground">
                         <div className="col-span-3 flex items-center gap-2">
                           <span>Disc.</span>
-                          <DiscountRecordsCell discountRecords={record.discount_records} />
+                          <DiscountRecordsCell discountRecords={record.discounts} />
                         </div>
                         <div className="text-right tabular-nums">
                           {currencyFormatter.format(
-                            Math.round(-(record.price_snapshot - applyDiscount(record.price_snapshot, record.discount_records)) * record.quantity))
+                            Math.round(-(record.price_snapshot - applyDiscount(record.price_snapshot, record.discounts)) * record.quantity))
                           }
                         </div>
                       </div>
@@ -160,7 +160,7 @@ function EditInvoiceSkeleton() {
   )
 }
 
-export default async function EditInvoice({ params, searchParams }: { params: Promise<{ id: string }>, searchParams: Promise<GetTransactionRecordParams> }) {
+export default async function EditInvoice({ params, searchParams }: { params: Promise<{ id: string }>, searchParams: Promise<GetInvoiceItemParams> }) {
   return (
     <div>
       <Suspense fallback={<EditInvoiceSkeleton />}>

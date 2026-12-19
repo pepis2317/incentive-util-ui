@@ -1,9 +1,9 @@
 import { editCustomerSchema } from "@/components/customers/create-edit-customer-schema"
-import { addTransactionSchema } from "@/components/invoices/add-transaction-schema"
+import { addInvoiceItemSchema } from "@/components/invoices/add-invoice-item-schema"
 import { invoiceAddSchema } from "@/components/invoices/create-invoice-schema"
 import { editAddItemSchema } from "@/components/invoices/edit-add-item-schema"
+import { addDiscountSchema, editDiscountSchema, editInvoiceItemSchema } from "@/components/invoices/edit-invoice-item-schema"
 import { editInvoiceSchema } from "@/components/invoices/edit-invoice-schema"
-import { addDiscountSchema, editDiscountSchema, editTransactionSchema } from "@/components/invoices/edit-transaction-schema"
 import { editItemSchema } from "@/components/items/create-edit-item-schema"
 import z from "zod"
 
@@ -23,8 +23,8 @@ export type Customer = {
   id: string
   name: string
   type_id: number
-  created_at: number
-  updated_at: number | null
+  created_at: Date
+  updated_at: Date | null
 }
 
 export type CustomerResponse = {
@@ -46,8 +46,8 @@ export type Item = {
   unit: string
   base_price: number
   sell_price: number
-  created_at: number
-  updated_at: number | null
+  created_at: Date
+  updated_at: Date | null
 }
 
 export type GetItemsResponse = {
@@ -77,7 +77,7 @@ export type ItemResponse = {
 }
 
 export type GetInvoicesParams = {
-  transaction_id_query: string | null
+  query: string | null
   type: string,
   from_date: string | null,
   to_date: string | null,
@@ -87,12 +87,12 @@ export type GetInvoicesParams = {
 
 export type Invoice = {
   id: number,
-  transaction_id: string
+  invoice_code: string
   customer_name: string
   undiscounted_total: number
   discounted_total: number
-  created_at: number
-  updated_at: number | null
+  created_at: Date
+  updated_at: Date | null
 }
 
 export type GetInvoicesResponse = {
@@ -105,83 +105,85 @@ export type InvoiceResponse = {
   id: number
   customer_id: string
   customer: Customer
-  transaction_id: string
+  invoice_code: string
+  paid: number
   status: string
-  updated_at: number | null
-  created_at: number
-  transaction_records: TransactionRecord[]
+  updated_at: Date | null
+  created_at: Date
+  items: InvoiceItem[]
   invoice_snapshots: InvoiceSnapshot[]
 }
 
-export type TransactionRecord = {
+export type InvoiceItem = {
   id: number
   quantity: number
-  created_at: number
+  created_at: Date
   invoice_id: number
   item_id: string
   item: Item
   price_snapshot: number
-  updated_at: number | null
-  discount_records: DiscountRecord[]
+  updated_at: Date | null
+  discounts: DiscountRecord[]
 }
 
 export type DiscountRecord = {
   id: number
-  transaction_record_id: number
+  invoice_item_id: number
   type: string
   step: number
   value: number
-  created_at: number
-  updated_at: number | null
+  created_at: Date
+  updated_at: Date | null
 }
 
 export type DiscountRecordSnapshot = {
   step: number
-  transaction_record_snapshot_id: number
+  invoice_item_snapshot_id: number
   type: string
   id: number
   value: number
-  created_at: number
+  created_at: Date
 }
 
 export type InvoiceSnapshot = {
   id: number,
-  transaction_id: string
+  invoice_code: string
   invoice_id: number
   status: string
   customer_id: string
-  created_at: number
-  updated_at: number | null
-  transaction_record_snapshots: TransactionRecordSnapshot[]
+  created_at: Date
+  updated_at: Date | null
+  items: InvoiceItemSnapshot[]
 }
 
-export type TransactionRecordSnapshot = {
+export type InvoiceItemSnapshot = {
   id: number
   item_id: string
   item: Item
   quantity: number
   invoice_snapshot_id: number
   price_snapshot: number
-  created_at: number
-  discount_record_snapshots: DiscountRecordSnapshot[]
+  created_at: Date
+  discount_snapshots: DiscountRecordSnapshot[]
 }
 
-export type GetTransactionRecordParams = {
+export type GetInvoiceItemParams = {
   id: number
   item_query: string | null
 }
 
-export type TransactionRecordsResponse = {
+export type InvoiceItemsResponse = {
   invoice: InvoiceResponse
 }
 
-export type TransactionResponse = {
+export type InvoiceItemResponse = {
   success: string
 }
 
 export type GetHomeParams = {
   date: string | null
 }
+
 export type GetHomeResponse = {
   total_sell_out_amount: number
   total_sell_in_amount: number
@@ -192,11 +194,11 @@ export type EditItemRequest = z.infer<typeof editItemSchema>
 export type AddCustomerRequest = z.infer<typeof editCustomerSchema>
 export type EditCustomerRequest = z.infer<typeof editCustomerSchema>
 export type EditInvoiceRequest = z.infer<typeof editInvoiceSchema>
-export type EditTransactionRequest = z.infer<typeof editTransactionSchema>
+export type EditInvoiceItemRequest = z.infer<typeof editInvoiceItemSchema>
 export type AddDiscountRow = z.infer<typeof addDiscountSchema>
 export type DiscountEditRow = z.infer<typeof editDiscountSchema>
 export type InvoiceAddForm = z.infer<typeof invoiceAddSchema>
 export type InvoiceAddItem = InvoiceAddForm["items"][number]
 export type ItemDiscount = InvoiceAddItem["discounts"][number]
-export type AddTransactionRequest = z.infer<typeof addTransactionSchema>
+export type AddInvoiceItemRequest = z.infer<typeof addInvoiceItemSchema>
 export type EditAddItemModel = z.infer<typeof editAddItemSchema>

@@ -9,7 +9,7 @@ const discountValue = z
   .positive("Must be greater than 0")
 
 export const editDiscountSchema = z.object({
-  discount_record_id: z.number(),
+  discount_id: z.number(),
   discount_type: discountType,
   discount_value: discountValue
 })
@@ -19,8 +19,8 @@ export const addDiscountSchema = z.object({
   discount_value: discountValue
 })
 
-export const editTransactionSchema = z.object({
-  record_id: z.number(),
+export const editInvoiceItemSchema = z.object({
+  invoice_item_id: z.number(),
   price_snapshot: z.number().int().nonnegative(),
   item_id: z.string().trim().min(1, "Required"),
   quantity: z.number().int().positive(),
@@ -30,7 +30,7 @@ export const editTransactionSchema = z.object({
 })
 
 
-export const deleteTransactionSchema = z.object({
+export const deleteInvoiceItemSchema = z.object({
   id: z.coerce.number().int().positive(),
 });
 

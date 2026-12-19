@@ -25,7 +25,7 @@ async function SellInContent({ searchParams }: { searchParams: Promise<GetInvoic
             Add sell in
           </Button>
         </div>
-        <TableSearch query="transaction_id_query" />
+        <TableSearch query="query" />
         <DataTable columns={sellInInvoiceColumns} data={data.invoices} rowCount={data.total} />
       </div>
       <Toaster />

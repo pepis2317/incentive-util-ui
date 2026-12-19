@@ -45,7 +45,7 @@ export function DeleteInvoiceDialog({ id }: { id: number }) {
             variant="destructive"
             size="icon-lg"
             className="min-w-12 h-12"
-            aria-label="Delete transaction"
+            aria-label="Delete invoice"
           />
         }
       >

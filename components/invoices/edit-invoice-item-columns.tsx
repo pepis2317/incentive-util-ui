@@ -2,12 +2,12 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { DataTableFeatures } from "../data-table-features"
 import { DataTableColumnHeader } from "../data-table-column-header"
-import { TransactionRecord } from "@/app/api/types"
-import { DeleteTransactionDialog } from "./delete-transaction-dialog"
-import { EditTransactionWrapper } from "./edit-transaction-wrapper"
+import { InvoiceItem } from "@/app/api/types"
 import { InvoiceModeProvider } from "./invoice-mode-context"
+import { DeleteInvoiceItemDialog } from "./delete-invoice-item-dialog"
+import { EditInvoiceItemWrapper } from "./edit-invoice-item-wrapper"
 
-const columnHelper = createColumnHelper<DataTableFeatures, TransactionRecord>()
+const columnHelper = createColumnHelper<DataTableFeatures, InvoiceItem>()
 
 export const RecordColumns = columnHelper.columns([
   columnHelper.accessor("item.name", {
@@ -24,7 +24,7 @@ export const RecordColumns = columnHelper.columns([
         item_id: row.original.item_id,
         quantity: row.original.quantity,
         price_snapshot: row.original.price_snapshot,
-        discounts: row.original.discount_records.map((discount) => ({
+        discounts: row.original.discounts.map((discount) => ({
           id: discount.id,
           type: discount.type,
           value: discount.value,
@@ -36,8 +36,8 @@ export const RecordColumns = columnHelper.columns([
       return (
         <div className="space-x-3">
           <InvoiceModeProvider mode="sell_out">
-            <EditTransactionWrapper item={item} transaction={row.original} />
-            <DeleteTransactionDialog id={row.original.id} />
+            <EditInvoiceItemWrapper item={item} invoiceItem={row.original} />
+            <DeleteInvoiceItemDialog id={row.original.id} />
           </InvoiceModeProvider>
         </div>
       )

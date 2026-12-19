@@ -1,7 +1,7 @@
 import { AppBreadcrumb } from "@/components/app-breadcrumb";
 import { DataTable } from "@/components/data-table";
 import { TableSearch } from "@/components/table-search";
-import { getItemsInventory } from "../api/endpoints";
+import { getItemsStock } from "../api/endpoints";
 import { Suspense } from "react";
 import { GetItemParams } from "../api/types";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,7 +10,7 @@ import { inventoryColumns } from "@/components/items/inventory-columns";
 
 async function ItemsContent({ searchParams }: { searchParams: Promise<GetItemParams> }) {
   const params = await searchParams
-  const data = await getItemsInventory(params)
+  const data = await getItemsStock(params)
   return (
     <div>
       <div className="space-y-2">
