@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, Package, ScrollText, Truck, User, Warehouse } from "lucide-react"
+import { BanknoteCheck, ClipboardMinus, Home, Package, ReceiptText, ScrollText, Truck, User, Warehouse } from "lucide-react"
 import {
   Sidebar,
   SidebarContent,
@@ -16,8 +16,11 @@ import { Suspense } from "react"
 
 const items = [
   { title: "Home", href: "/", icon: Home },
+  { title: "Summary", href: "/summary", icon: ClipboardMinus },
+  { title: "Sell Out Receivables", href: "/sell-out-receivables", icon: ReceiptText },
   { title: "Stock", href: "/stock", icon: Truck },
   { title: "Sell In", href: "/sell-in", icon: Warehouse },
+  { title: "Sell In Receivables", href: "/sell-in-receivables", icon: BanknoteCheck },
   { title: "Customers", href: "/customers", icon: User },
   { title: "Items", href: "/items", icon: Package },
 ]

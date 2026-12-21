@@ -183,12 +183,14 @@ export type InvoiceItemResponse = {
 }
 
 export type GetHomeParams = {
-  date: string | null
+  period: string | null
 }
 
-export type GetHomeResponse = {
+export type GetSummaryResponse = {
   total_sell_out_amount: number
+  total_sell_out_paid: number
   total_sell_in_amount: number
+  total_sell_in_paid: number
 }
 
 export type AddItemRequest = z.infer<typeof editItemSchema>

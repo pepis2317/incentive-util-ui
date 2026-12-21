@@ -10,7 +10,7 @@ import {
   EditInvoiceItemRequest,
   GetCustomerParams,
   GetCustomersResponse,
-  GetHomeResponse,
+  GetSummaryResponse,
   GetInvoicesParams,
   GetInvoicesResponse,
   GetItemParams,
@@ -42,6 +42,8 @@ export const editItem = (body: EditItemRequest) =>
 
 export const getInvoices = (params: GetInvoicesParams) =>
   api.get<GetInvoicesResponse>("/invoices", { params })
+export const getUnpaidInvoices = (params: GetInvoicesParams) =>
+  api.get<GetInvoicesResponse>("/invoices/unpaid", { params })
 export const editInvoiceItem = (body: EditInvoiceItemRequest) =>
   api.put<InvoiceItemResponse>("/invoices/edit-invoice-item", body)
 export const addInvoiceItem = (body: AddInvoiceItemRequest) =>
@@ -57,4 +59,4 @@ export const deleteInvoice = (id: number) =>
 export const getInvoiceItems = (params: GetInvoiceItemParams) =>
   api.get<InvoiceItemsResponse>("/invoices/detail", { params })
 export const getHome = (params: GetHomeParams) =>
-  api.get<GetHomeResponse>("/reports", { params })
+  api.get<GetSummaryResponse>("/reports", { params })

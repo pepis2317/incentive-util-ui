@@ -25,7 +25,11 @@ async function HomeContent({ searchParams }: { searchParams: Promise<GetInvoices
             Add invoice
           </Button>
         </div>
-        <TableSearch query="query" />
+        <TableSearch
+          key={params.query ? "filled" : "empty"}
+          query="query"
+          defaultValue={params.query ?? ""}
+        />
         <DataTable columns={invoiceColumns} data={data.invoices} rowCount={data.total} />
       </div>
       <Toaster />

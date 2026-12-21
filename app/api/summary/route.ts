@@ -5,7 +5,7 @@ import { ApiError } from "../client"
 
 export async function GET(request: NextRequest) {
   const params: GetHomeParams = {
-    date: request.nextUrl.searchParams.get("date") ?? null,
+    period: request.nextUrl.searchParams.get("period") ?? null,
   }
 
   try {

@@ -14,7 +14,11 @@ async function ItemsContent({ searchParams }: { searchParams: Promise<GetItemPar
   return (
     <div>
       <div className="space-y-2">
-        <TableSearch query={"item_query"} />
+        <TableSearch
+          key={params.item_query ? "filled" : "empty"}
+          query="item_query"
+          defaultValue={params.item_query ?? ""}
+        />
         <DataTable columns={inventoryColumns} data={data.items} rowCount={data.total} />
       </div>
       <Toaster />
