@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Button } from "../ui/button"
 import { AlertTriangle } from "lucide-react"
-import { InvoiceSnapshot } from "@/app/api/types"
+import { DiscountRecordSnapshot, InvoiceItemSnapshot, InvoiceSnapshot } from "@/app/api/types"
 import { DataTable } from "../data-table"
 import { invoiceChangesColumns } from "./invoice-changes-columns"
 import { format } from "date-fns"
@@ -15,6 +15,32 @@ export function InvoiceChangesButton({ changes }: { changes: InvoiceSnapshot[] }
     (a, b) =>
       new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   )
+
+  function applyDiscount(price: number, discounts: DiscountRecordSnapshot[]) {
+    let total = price
+    discounts.forEach(discount => {
+      if (discount.type == "flat") {
+        total -= discount.value
+      }
+      else if (discount.type == "percentage") {
+        total -= total * (discount.value / 100)
+      }
+    })
+    return total
+  }
+
+  const calculateTotal = (items: InvoiceItemSnapshot[]) => {
+    let total = 0
+    items.forEach((record) => {
+      total += applyDiscount(record.price_snapshot, record.discount_snapshots) * record.quantity
+    })
+    return total
+  }
+
+  const currencyFormatter = new Intl.NumberFormat("id-ID", {
+    maximumFractionDigits: 0
+  })
+
   return (
     <div className="w-full flex flex-col items-end">
       <Button className="h-12" variant="outline" onClick={() => setOpen(!open)}>
@@ -40,7 +66,7 @@ export function InvoiceChangesButton({ changes }: { changes: InvoiceSnapshot[] }
                     {change.customer_id}
                   </Badge>
                   <Badge variant="outline" className="font-mono">
-                    {change.status}
+                    Rp.{currencyFormatter.format(change.paid)} / Rp.{currencyFormatter.format(calculateTotal(change.items))}
                   </Badge>
                 </div>
               </div>

@@ -18,6 +18,10 @@ import { editAddItemSchema } from "./edit-add-item-schema"
 import CustomCombobox from "../combobox"
 import { useInvoiceMode } from "./invoice-mode-context"
 
+const currencyFormatter = new Intl.NumberFormat("id-ID", {
+  maximumFractionDigits: 0,
+})
+
 export function EditAddItemDialog({ item, onSubmitAction, isSubmitting }: { item: EditAddItemModel | null, onSubmitAction: (item: EditAddItemModel) => Promise<void>, isSubmitting: boolean }) {
   const [open, setOpen] = useState(false)
   return (
@@ -139,23 +143,59 @@ function DiscountsCard({ form, fieldArray, isNew, onRemove }:
                 <Controller
                   control={form.control}
                   name={`${which}.${index}.value`}
-                  render={({ field, fieldState }) => (
-                    <Input
-                      id={`${which}.${index}.value`}
-                      type="number"
-                      inputMode="numeric"
-                      placeholder="0"
-                      aria-invalid={fieldState.invalid}
-                      name={field.name}
-                      ref={field.ref}
-                      onBlur={field.onBlur}
-                      value={field.value === 0 ? "" : field.value}
-                      onChange={(e) => {
-                        const raw = e.target.value
-                        field.onChange(raw === "" ? 0 : Number(raw))
-                      }}
-                    />
-                  )}
+                  render={({ field, fieldState }) => {
+                    const type = form.watch(`${which}.${index}.type`)
+                    if (type == "percentage") {
+                      return (
+                        <div className="relative">
+                          <Input
+                            id={`${which}.${index}.value`}
+                            type="number"
+                            inputMode="numeric"
+                            placeholder="0"
+                            aria-invalid={fieldState.invalid}
+                            name={field.name}
+                            min={0}
+                            max={100}
+                            className={"pr-8"}
+                            ref={field.ref}
+                            onBlur={field.onBlur}
+                            value={field.value === 0 ? "" : field.value}
+                            onChange={(e) => {
+                              const raw = e.target.value
+                              field.onChange(raw === "" ? 0 : Math.min(100, Math.max(0, Number(raw))))
+                            }}
+                          />
+                          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                            %
+                          </span>
+                        </div>
+                      )
+                    }
+                    return (
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                          Rp.
+                        </span>
+                        <Input
+                          id="paid"
+                          type="text"
+                          inputMode="numeric"
+                          placeholder="0"
+                          className="pl-10"
+                          aria-invalid={fieldState.invalid}
+                          name={field.name}
+                          ref={field.ref}
+                          onBlur={field.onBlur}
+                          value={field.value ? currencyFormatter.format(field.value) : ""}
+                          onChange={(e) => {
+                            const digits = e.target.value.replace(/\D/g, "")
+                            field.onChange(Number(digits))
+                          }}
+                        />
+                      </div>
+                    )
+                  }}
                 />
               </div>
             </CardContent>
@@ -263,21 +303,27 @@ function EditAddItemForm({ item, onSuccess, isSubmitting }: { item: EditAddItemM
             control={form.control}
             name="price_snapshot"
             render={({ field, fieldState }) => (
-              <Input
-                id="price_snapshot"
-                type="number"
-                inputMode="numeric"
-                placeholder="0"
-                aria-invalid={fieldState.invalid}
-                name={field.name}
-                ref={field.ref}
-                onBlur={field.onBlur}
-                value={field.value === 0 ? "" : field.value}
-                onChange={(e) => {
-                  const raw = e.target.value
-                  field.onChange(raw === "" ? 0 : Number(raw))
-                }}
-              />
+              <div className="relative">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                  Rp.
+                </span>
+                <Input
+                  id="paid"
+                  type="text"
+                  inputMode="numeric"
+                  placeholder="0"
+                  className="pl-10"
+                  aria-invalid={fieldState.invalid}
+                  name={field.name}
+                  ref={field.ref}
+                  onBlur={field.onBlur}
+                  value={field.value ? currencyFormatter.format(field.value) : ""}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, "")
+                    field.onChange(Number(digits))
+                  }}
+                />
+              </div>
             )}
           />
         </div>

@@ -33,6 +33,7 @@ async function SellInContent({ searchParams }: { searchParams: Promise<GetInvoic
 
   )
 }
+
 function HomeSkeleton() {
   return (
     <div className="space-y-4">
@@ -43,6 +44,7 @@ function HomeSkeleton() {
     </div>
   )
 }
+
 export default function SellIn({ searchParams }: { searchParams: Promise<GetInvoicesParams> }) {
   return (
     <div>

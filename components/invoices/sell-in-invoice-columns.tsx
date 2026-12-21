@@ -9,6 +9,7 @@ import { Pencil } from "lucide-react"
 import Link from "next/link"
 import { Invoice } from "@/app/api/types"
 import { DeleteInvoiceDialog } from "./delete-invoice-dialog"
+import { Badge } from "../ui/badge"
 
 
 const columnHelper = createColumnHelper<DataTableFeatures, Invoice>()
@@ -28,6 +29,24 @@ export const sellInInvoiceColumns = columnHelper.columns([
       <DataTableColumnHeader column={column} title="Customer Name" />
     ),
     size: 250
+  }),
+  columnHelper.display({
+    header: "Status",
+    cell: ({ row }) => (
+      <div className="space-x-3">
+        <Badge variant={row.original.status == "Unpaid" ? "destructive" : "outline"} className="font-mono">
+          {row.original.status}
+        </Badge>
+      </div>
+    )
+  }),
+  columnHelper.accessor("paid", {
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Paid" />
+    ),
+    cell: ({ getValue, row }) =>
+      `Rp.${currencyFormatter.format(Math.round(getValue()))} / Rp.${currencyFormatter.format(Math.round(row.original.discounted_total))}`,
+    size: 300,
   }),
   columnHelper.accessor("undiscounted_total", {
     header: ({ column }) => (

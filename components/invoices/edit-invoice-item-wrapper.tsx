@@ -25,6 +25,7 @@ export function EditInvoiceItemWrapper({ item, invoiceItem }: { item: EditAddIte
         discount_value: discount.value
       }))
     }
+    console.log(payload)
     setSubmitting(true)
     try {
       const res = await fetch("/api/invoice-items", {

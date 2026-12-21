@@ -1,6 +1,6 @@
 import { AppBreadcrumb } from "@/components/app-breadcrumb";
 import { Suspense } from "react";
-import { getHome, getInvoices } from "./api/endpoints";
+import { getInvoices } from "./api/endpoints";
 import { GetInvoicesParams } from "./api/types";
 import { DataTable } from "@/components/data-table";
 import { Toaster } from "@/components/ui/toast";
@@ -11,16 +11,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import { Summary } from "@/components/summary";
 
 async function HomeContent({ searchParams }: { searchParams: Promise<GetInvoicesParams> }) {
   const params = await searchParams
-  const summaryData = await getHome({ date: null })
   const data = await getInvoices({ ...params, type: "sell_out" })
   return (
     <div>
-      <Summary initialData={summaryData} />
-      <div className="space-y-2 pt-5">
+      <div className="space-y-2">
         <div className="flex gap-2 w-fit">
           <InvoiceDateFilter />
           <Button className="min-w-12 h-12" type="submit" render={<Link href={`/create`} />} nativeButton={false}>

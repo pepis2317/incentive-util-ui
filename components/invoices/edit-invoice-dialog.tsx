@@ -63,6 +63,10 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
     }
   })
 
+  const currencyFormatter = new Intl.NumberFormat("id-ID", {
+    maximumFractionDigits: 0,
+  })
+
   const { data: customersResponse = { customers: [] }, isFetching: customersFetching } = useQuery<GetCustomersResponse>({
     queryKey: ["customers", debouncedSearch],
     queryFn: () => fetch(`/api/customers?customer_query=${encodeURIComponent(debouncedSearch)}`).then((r) => r.json()),
@@ -98,7 +102,6 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
       setSubmitting(false)
       onSuccess();
     } catch (e) {
-      console.error(e);
       toast.add({
         title: "Update error",
         description: e instanceof Error ? e.message : "Something went wrong. Please try again.",
@@ -157,27 +160,32 @@ function EditInvoiceForm({ invoice, onSuccess }: { invoice: InvoiceResponse, onS
           />
         </div>
         <div className="space-y-2">
-          <Label>Paid</Label>
+          <Label htmlFor="paid">Paid</Label>
           <Controller
             control={form.control}
-            name={'paid'}
+            name="paid"
             render={({ field, fieldState }) => (
-
-              <Input
-                id="price_snapshot"
-                type="number"
-                inputMode="numeric"
-                placeholder="0"
-                aria-invalid={fieldState.invalid}
-                name={field.name}
-                ref={field.ref}
-                onBlur={field.onBlur}
-                value={field.value === 0 ? "" : field.value}
-                onChange={(e) => {
-                  const raw = e.target.value
-                  field.onChange(raw === "" ? 0 : Number(raw))
-                }}
-              />
+              <div className="relative">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                  Rp.
+                </span>
+                <Input
+                  id="paid"
+                  type="text"
+                  inputMode="numeric"
+                  placeholder="0"
+                  className="pl-10"
+                  aria-invalid={fieldState.invalid}
+                  name={field.name}
+                  ref={field.ref}
+                  onBlur={field.onBlur}
+                  value={field.value ? currencyFormatter.format(field.value) : ""}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, "")
+                    field.onChange(Number(digits))
+                  }}
+                />
+              </div>
             )}
           />
         </div>

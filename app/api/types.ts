@@ -88,7 +88,9 @@ export type GetInvoicesParams = {
 export type Invoice = {
   id: number,
   invoice_code: string
+  status: string
   customer_name: string
+  paid: number
   undiscounted_total: number
   discounted_total: number
   created_at: Date
@@ -149,7 +151,7 @@ export type InvoiceSnapshot = {
   id: number,
   invoice_code: string
   invoice_id: number
-  status: string
+  paid: number
   customer_id: string
   created_at: Date
   updated_at: Date | null

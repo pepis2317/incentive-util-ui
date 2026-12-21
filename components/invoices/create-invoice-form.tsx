@@ -151,7 +151,7 @@ export function CreateInvoiceForm() {
       type: discount.discount_type,
       step: discount.discount_step,
       value: discount.discount_value,
-      created_at: -1,
+      created_at: new Date(),
       updated_at: null,
     }))
 
@@ -226,7 +226,7 @@ export function CreateInvoiceForm() {
 
         {form.getValues().items.length > 0 && (
           <div className="flex flex-col items-end w-full space-y-4">
-            <span className="flex items-start w-full border-t-2 pt-4">Summary</span>
+            <span className="flex items-start w-full border-t-2 pt-4">Preview</span>
             <Card size="sm" className="p-4 flex items-end w-full">
               <div className=" w-full">
                 Customer:
@@ -244,10 +244,10 @@ export function CreateInvoiceForm() {
                   <div key={itemIndex} className="w-full border-b py-2">
                     <div className="grid grid-cols-[2fr_1fr_1fr_1fr] items-center gap-2">
                       {item.item_name}
-                      <div className="text-right tabular-nums">{currencyFormatter.format(Math.round(item.price_snapshot))}</div>
+                      <div className="text-right tabular-nums">Rp.{currencyFormatter.format(Math.round(item.price_snapshot))}</div>
                       <div className="text-right tabular-nums">{item.item_quantity}</div>
                       <div className="text-right tabular-nums">
-                        {currencyFormatter.format(Math.round(item.item_quantity * item.price_snapshot))}
+                        Rp.{currencyFormatter.format(Math.round(item.item_quantity * item.price_snapshot))}
                       </div>
                     </div>
 
@@ -268,7 +268,7 @@ export function CreateInvoiceForm() {
                 )
               })}
               <div>
-                Total: {currencyFormatter.format(calculateTotal())}
+                Total: Rp.{currencyFormatter.format(calculateTotal())}
               </div>
             </Card>
             <Button className="h-12" type="submit" disabled={isSubmitting}>
