@@ -7,7 +7,7 @@ import { InvoiceDateFilter } from "@/components/invoices/filter-invoices-popover
 import { Skeleton } from "@/components/ui/skeleton";
 import { getUnpaidInvoices } from "../api/endpoints";
 import { GetInvoicesParams } from "../api/types";
-import { invoiceColumns } from "@/components/invoices/invoice-columns";
+import { sellInInvoiceColumns } from "@/components/invoices/sell-in-invoice-columns";
 
 async function SellInReceivablesContent({ searchParams }: { searchParams: Promise<GetInvoicesParams> }) {
   const params = await searchParams
@@ -25,7 +25,7 @@ async function SellInReceivablesContent({ searchParams }: { searchParams: Promis
           defaultValue={params.query ?? ""}
         />
 
-        <DataTable columns={invoiceColumns} data={data.invoices} rowCount={data.total} />
+        <DataTable columns={sellInInvoiceColumns} data={data.invoices} rowCount={data.total} />
       </div>
       <Toaster />
     </div>
